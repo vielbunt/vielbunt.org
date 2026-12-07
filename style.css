@@ -153,6 +153,8 @@ Text Domain: vielbunt
 .vb-card {
 	position: relative; display: flex; flex-direction: column;
 	justify-content: flex-end; aspect-ratio: 819 / 1024; padding: 16px;
+	/* border-box, sonst rechnet aspect-ratio ohne Padding und Karten ohne Bild werden kürzer */
+	box-sizing: border-box;
 	color: #fff; text-decoration: none; overflow: hidden;
 }
 .vb-card.is-yellow, .vb-card.is-orange { color: var(--wp--preset--color--ink); }
