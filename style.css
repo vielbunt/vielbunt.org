@@ -180,17 +180,25 @@ Text Domain: vielbunt
 	padding: 18px 0; border-bottom: 2px solid rgba(54,55,56,0.1);
 }
 .vb-feed__row:first-child { padding-top: 0; }
-.vb-feed__thumb { flex: none; width: 72px; height: 72px; display: block; overflow: hidden; }
-.vb-feed__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Sharepics sind 4:5 (wie auf csd-darmstadt.de), contain damit oben und unten nix abgeschnitten wird */
+.vb-feed__thumb { flex: none; width: 96px; aspect-ratio: 4 / 5; display: block; overflow: hidden; background: var(--wp--preset--color--cream); }
+.vb-feed__thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.vb-feed__body { min-width: 0; }
+/* eigene Zeile, sonst sitzt die Kategorie wegen der Zeilenhöhe tiefer als die Bildkante */
 .vb-feed__cat {
 	font-size: 0.66rem; font-weight: 700; letter-spacing: 0.5px;
 	text-transform: uppercase; color: var(--wp--preset--color--pink);
+	display: block; line-height: 1.2; margin-bottom: 6px;
 }
-.vb-feed__title { font-size: 1rem; font-weight: 800; letter-spacing: -0.4px; margin: 3px 0 4px; line-height: 1.15; }
+.vb-feed__title { font-size: 1rem; font-weight: 800; letter-spacing: -0.4px; margin: 0 0 4px; line-height: 1.15; }
 .vb-feed__title a { color: var(--wp--preset--color--ink); text-decoration: none; }
 .vb-feed__title a:hover { text-decoration: underline; }
 .vb-feed__excerpt { font-size: 0.85rem; color: #6f6f72; font-weight: 500; line-height: 1.4; margin: 0; }
 .vb-feed__meta { font-size: 0.72rem; color: #9a9a9e; font-weight: 600; margin: 5px 0 0; }
+@media (max-width: 600px) {
+	.vb-feed__row { gap: 14px; }
+	.vb-feed__thumb { width: 72px; }
+}
 
 /* ---- Hover für Kacheln/Karten ------------------------------------- */
 .vb-tile, .vb-card { transition: transform 0.16s ease; }

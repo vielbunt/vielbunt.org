@@ -831,11 +831,13 @@ function vielbunt_block_feed( $attributes = array() ) {
 		$cats    = get_the_category( $post->ID );
 		$cat     = ! empty( $cats ) ? $cats[0]->name : '';
 		$excerpt = wp_trim_words( wp_strip_all_tags( $post->post_excerpt ? $post->post_excerpt : $post->post_content ), 24 );
-		$thumb   = get_the_post_thumbnail( $post, array( 72, 72 ), array( 'loading' => 'lazy' ) );
+		/* medium statt 72x72: das wäre die quadratisch beschnittene Thumbnail-Größe, Sharepics sind 4:5 */
+		$thumb   = get_the_post_thumbnail( $post, 'medium', array( 'alt' => '', 'loading' => 'lazy' ) );
 
 		$out .= '<article class="vb-feed__row">';
 		if ( $thumb ) {
-			$out .= '<a class="vb-feed__thumb" href="' . esc_url( $url ) . '">' . $thumb . '</a>';
+			/* Titel verlinkt schon, Bildlink nicht doppelt vorlesen */
+			$out .= '<a class="vb-feed__thumb" href="' . esc_url( $url ) . '" tabindex="-1" aria-hidden="true">' . $thumb . '</a>';
 		}
 		$out .= '<div class="vb-feed__body">';
 		if ( $cat ) {
