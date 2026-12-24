@@ -190,6 +190,31 @@ Text Domain: vielbunt
 @media (max-width: 600px) { .vb-sports { grid-template-columns: 1fr; gap: 8px; } }
 
 /* Block "Termine zu einem Thema": Zeilen mit kleinem Sharepic */
+.vb-angebote { list-style: none; margin: 16px 0 40px !important; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.vb-angebote__item { position: relative; display: flex; min-height: 162px; margin: 0; background: var(--wp--preset--color--cream); }
+.vb-angebote__img { flex: 0 0 130px; overflow: hidden; }
+.vb-angebote__img img { display: block; width: 130px; height: 100%; object-fit: cover; }
+/* ohne Bild: die fünf Balken aus dem Logo */
+.vb-angebote__img:not(:has(img)) { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.vb-angebote__img i { width: 13px; height: 34px; border-radius: 7px 7px 0 0; background: rgba(255, 255, 255, 0.4); }
+.vb-angebote__img i:nth-child(2) { height: 58px; } .vb-angebote__img i:nth-child(3) { height: 74px; }
+.vb-angebote__img i:nth-child(4) { height: 48px; } .vb-angebote__img i:nth-child(5) { height: 36px; }
+.vb-angebote__body { display: flex; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; padding: 14px 16px; }
+.vb-angebote__body > * { margin: 0 !important; }
+.vb-angebote__date { font-weight: 700; font-size: 0.9rem; line-height: 1.3; color: var(--wp--preset--color--pink); }
+.vb-angebote__last { font-size: 0.9rem; line-height: 1.3; }
+.vb-angebote__name { font-weight: 800; font-size: 1.2rem; line-height: 1.15; overflow-wrap: anywhere; }
+.vb-angebote__name a { color: var(--wp--preset--color--ink); text-decoration: none; }
+/* ganze Kachel klickbar, die kleinen Links liegen darüber */
+.vb-angebote__name a::after { content: ""; position: absolute; inset: 0; }
+.vb-angebote__item:hover .vb-angebote__name a { text-decoration: underline; }
+.vb-angebote__item:has(.vb-angebote__name a:focus-visible) { outline: 3px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+.vb-angebote__text { font-size: 0.95rem; line-height: 1.4; }
+.vb-angebote__links { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 0.85rem; font-weight: 700; }
+.vb-angebote__links a { position: relative; z-index: 1; padding: 4px 0; }
+@media (max-width: 781px) { .vb-angebote { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .vb-angebote { gap: 10px; } .vb-angebote__img { flex-basis: 96px; } .vb-angebote__img img { width: 96px; } }
+
 .vb-topic { list-style: none; margin: 16px 0 32px !important; padding: 0; border-top: 1px solid #e6e6e9; }
 .vb-topic__item { position: relative; display: flex; gap: 18px; align-items: center; margin: 0; padding: 16px 0; border-bottom: 1px solid #e6e6e9; }
 .vb-topic__img { flex: 0 0 104px; aspect-ratio: 819 / 1024; overflow: hidden; }

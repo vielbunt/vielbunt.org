@@ -338,6 +338,46 @@
 		edit: sportsEdit, save: function () { return null; }
 	} );
 
+	/* Angebote (inc/angebote.php) */
+	function angeboteEdit( props ) {
+		var items = props.attributes.items || [];
+		function save( list ) { props.setAttributes( { items: list } ); }
+		var rows = items.map( function ( it, i ) {
+			function field( key, label, help, control ) {
+				return el( control || TextControl, { label: label, help: help, value: it[ key ] || '', onChange: function ( v ) {
+					var p = {}; p[ key ] = v;
+					save( items.map( function ( x, n ) { return n === i ? Object.assign( {}, x, p ) : x; } ) );
+				} } );
+			}
+			return el( PanelBody, { key: i, title: it.label || __( 'Neues Angebot', 'vielbunt' ), initialOpen: false },
+				field( 'label', __( 'Name', 'vielbunt' ) ),
+				field( 'text', __( 'Kurzer Satz', 'vielbunt' ), '', components.TextareaControl ),
+				field( 'words', __( 'Wörter im Beitragstitel', 'vielbunt' ), __( 'Mit Komma trennen. Darüber kommen Bild, Datum und Link.', 'vielbunt' ) ),
+				field( 'search', __( 'Suchwort für „Alle Ankündigungen“', 'vielbunt' ), __( 'Leer = das erste Wort von oben.', 'vielbunt' ) ),
+				field( 'url', __( 'Info-Seite (freiwillig)', 'vielbunt' ) ),
+				el( components.SelectControl, { label: __( 'Farbe ohne Bild', 'vielbunt' ), value: it.color || 'pink', options: SPORT_COLORS.map( function ( c ) { return { value: c[ 0 ], label: c[ 1 ] }; } ), onChange: function ( v ) { save( items.map( function ( x, n ) { return n === i ? Object.assign( {}, x, { color: v } ) : x; } ) ); } } ),
+				el( Button, { variant: 'link', isDestructive: true, onClick: function () { save( items.filter( function ( x, n ) { return n !== i; } ) ); } }, __( 'Angebot entfernen', 'vielbunt' ) )
+			);
+		} );
+		return el( 'div', blockEditor.useBlockProps(),
+			el( InspectorControls, {}, rows,
+				el( PanelBody, { title: __( 'Neu', 'vielbunt' ), initialOpen: true },
+					el( Button, { variant: 'secondary', onClick: function () { save( items.concat( [ { label: '', text: '', words: '', search: '', url: '', color: 'pink' } ] ) ); } }, __( 'Angebot hinzufügen', 'vielbunt' ) )
+				)
+			),
+			items.length ? el( components.Disabled, {}, el( ssr, { block: 'vielbunt/angebote', attributes: props.attributes, httpMethod: 'POST' } ) ) : el( 'p', {}, __( 'Rechts in der Seitenleiste Angebote hinzufügen.', 'vielbunt' ) )
+		);
+	}
+	blocks.registerBlockType( 'vielbunt/angebote', {
+		apiVersion: 3,
+		title:       __( 'vielbunt: Angebote', 'vielbunt' ),
+		description: __( 'Gruppen und Events mit Bild, nächstem Termin und Link aus den Ankündigungen.', 'vielbunt' ),
+		category: 'widgets', icon: 'groups',
+		supports: { html: false },
+		attributes: { items: { type: 'array', default: [] } },
+		edit: angeboteEdit, save: function () { return null; }
+	} );
+
 	function registerPlain( name, title, icon, attrs ) {
 		blocks.registerBlockType( name, {
 			apiVersion: 3, title: title, category: 'widgets', icon: icon,

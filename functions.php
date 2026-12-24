@@ -27,6 +27,7 @@ require_once get_stylesheet_directory() . '/inc/embeds.php';
 require_once get_stylesheet_directory() . '/inc/topic-events.php';
 require_once get_stylesheet_directory() . '/inc/kalender.php';
 require_once get_stylesheet_directory() . '/inc/sports.php';
+require_once get_stylesheet_directory() . '/inc/angebote.php';
 
 /* Suchmaschinen: Archive raus aus Index und Sitemap, siehe inc/seo.php */
 vbarchive_setup( 'vielbunt' );

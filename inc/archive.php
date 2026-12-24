@@ -103,6 +103,9 @@ function vbarchive_title() {
 		return $id ? get_the_title( $id ) : 'Alle Beiträge';
 	}
 	if ( is_search() ) {
+		if ( isset( $_GET['nur'] ) && 'titel' === $_GET['nur'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return sprintf( 'Beiträge zu „%s“', get_search_query( false ) ); // siehe inc/angebote.php
+		}
 		return sprintf( 'Suche: „%s“', get_search_query() );
 	}
 	if ( is_category() || is_tag() || is_tax() ) {
