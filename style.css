@@ -147,7 +147,6 @@ Text Domain: vielbunt
 .vb-tile__icon svg { width: 100%; height: 100%; display: block; }
 .vb-tile__label { position: relative; z-index: 2; }
 .vb-tile.is-yellow, .vb-tile.is-orange { color: var(--wp--preset--color--ink); }
-.vb-tile.is-yellow.has-img, .vb-tile.is-orange.has-img { color: #fff; }
 
 /* Termin-Karten in Aktuelles */
 .vb-card {

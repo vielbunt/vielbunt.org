@@ -554,6 +554,7 @@ function vielbunt_icon( $name ) {
 		'smile'     => '<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5a4 4 0 0 0 7 0"/>',
 		'chat'      => '<path d="M4 5h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-1-2V7a2 2 0 0 1 2-2z"/>',
 		'hand'      => '<path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6 6 6 0 0 1-5.2-3l-2-3.4a1.5 1.5 0 0 1 2.5-1.6L8 13"/>',
+		'calendar'  => '<rect x="4" y="5" width="16" height="16"/><path d="M4 10h16M8 3v4M16 3v4"/>',
 		'arrow'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
 	);
 	if ( 'heart-fill' === $name ) {
@@ -665,9 +666,9 @@ function vielbunt_default_tiles() {
 		array( 'Treffbunt',            '/aktivitaeten/treffbunt/',                       'yellow', 'coffee' ),
 		array( 'vielbunt sport*',      '/aktivitaeten/sport/',                           'blue',   'run' ),
 		array( 'Refugees welcome',     '/aktivitaeten/refugees-welcome/',                'purple', 'heart' ),
-		array( 'villaQ · Jugend',      '/aktivitaeten/villaq/',                          'orange', 'smile' ),
+		array( 'Jugendzentrum villaQ', '/aktivitaeten/villaq/',                          'orange', 'smile' ),
 		array( 'Beratung',             '/queeres-zentrum-darmstadt/beratung/',           'green',  'chat' ),
-		array( 'Mitmachen!',           '/mitmachen/',                                    'pink',   'hand' ),
+		array( 'Gruppen & Events',     '/gruppen-events/',                               'pink',   'calendar' ),
 	);
 }
 
