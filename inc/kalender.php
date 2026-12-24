@@ -22,12 +22,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'VIELBUNT_KALENDER_ICS', 'https://shy-recipe-d443.me-02a.workers.dev/' );
 define( 'VIELBUNT_KALENDER_OPTION', 'vielbunt_kalender' );
 define( 'VIELBUNT_KALENDER_TAGE', 300 );
+define( 'VIELBUNT_KALENDER_STAND', 2 ); // hochzählen, wenn sich die Berechnung ändert, dann wird sofort neu geholt
+
+/* Immer Darmstädter Zeit, egal was unter Einstellungen > Allgemein steht. Dort
+   war ein fester Abstand (UTC+2) eingestellt, im Winter lagen Termine damit
+   eine Stunde daneben. */
+function vielbunt_kalender_tz() {
+	static $tz = null;
+	if ( null === $tz ) {
+		$tz = new DateTimeZone( 'Europe/Berlin' );
+	}
+	return $tz;
+}
 
 /* ---------- ICS lesen ---------- */
 
 /* "TZID=Europe/Berlin:20260923T193000", "VALUE=DATE:20270525", "20270113T170000Z" */
 function vielbunt_ics_date( $params, $value ) {
-	$tz = wp_timezone();
+	$tz = vielbunt_kalender_tz();
 	if ( ! preg_match( '/^(\d{8})(?:T(\d{6})(Z)?)?$/', trim( $value ), $m ) ) {
 		return null;
 	}
@@ -297,10 +309,10 @@ function vielbunt_kalender_refresh() {
 	if ( 200 !== (int) wp_remote_retrieve_response_code( $res ) || false === strpos( $ics, 'BEGIN:VCALENDAR' ) || false === strpos( $ics, 'END:VCALENDAR' ) ) {
 		return false; // alte Liste behalten
 	}
-	$from = ( new DateTimeImmutable( 'today', wp_timezone() ) )->getTimestamp();
+	$from = ( new DateTimeImmutable( 'today', vielbunt_kalender_tz() ) )->getTimestamp();
 	$list = vielbunt_kalender_list( $ics, $from, $from + VIELBUNT_KALENDER_TAGE * DAY_IN_SECONDS );
 	$old  = get_option( VIELBUNT_KALENDER_OPTION, array() );
-	update_option( VIELBUNT_KALENDER_OPTION, array( 'zeit' => time(), 'termine' => $list ), false );
+	update_option( VIELBUNT_KALENDER_OPTION, array( 'stand' => VIELBUNT_KALENDER_STAND, 'zeit' => time(), 'termine' => $list ), false );
 	// nur Kommendes vergleichen, sonst würde jeder neue Tag die Seiten neu bauen
 	$upcoming = static function ( $l ) use ( $from ) {
 		return array_values( array_filter( (array) $l, static function ( $t ) use ( $from ) { return $t['s'] >= $from && $t['s'] < $from + 60 * DAY_IN_SECONDS; } ) );
@@ -321,6 +333,13 @@ add_filter( 'cron_schedules', 'vielbunt_kalender_interval' ); // phpcs:ignore Wo
 function vielbunt_kalender_schedule() {
 	if ( ! wp_next_scheduled( 'vielbunt_kalender_refresh' ) ) {
 		wp_schedule_event( time(), 'vielbunt_3h', 'vielbunt_kalender_refresh' );
+		return;
+	}
+	$data = get_option( VIELBUNT_KALENDER_OPTION, array() );
+	if ( ! empty( $data['termine'] ) && ( empty( $data['stand'] ) || VIELBUNT_KALENDER_STAND !== $data['stand'] ) && ! get_transient( 'vielbunt_kalender_neu' ) ) {
+		set_transient( 'vielbunt_kalender_neu', 1, 10 * MINUTE_IN_SECONDS );
+		wp_clear_scheduled_hook( 'vielbunt_kalender_refresh' );
+		wp_schedule_event( time(), 'vielbunt_3h', 'vielbunt_kalender_refresh' );
 	}
 }
 add_action( 'init', 'vielbunt_kalender_schedule', 30 );
@@ -340,7 +359,7 @@ function vielbunt_kalender_next( $words, $now = null ) {
 		return null;
 	}
 	$rx    = '/(?<![\p{L}\p{N}])(?:' . implode( '|', array_map( static function ( $w ) { return preg_quote( $w, '/' ); }, $words ) ) . ')/iu';
-	$today = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( wp_timezone() )->setTime( 0, 0 )->getTimestamp();
+	$today = ( new DateTimeImmutable( '@' . $now ) )->setTimezone( vielbunt_kalender_tz() )->setTime( 0, 0 )->getTimestamp();
 	foreach ( $data['termine'] as $t ) {
 		if ( $t['s'] < $today || ! preg_match( $rx, $t['t'] ) || preg_match( '/abgesagt|entfällt|fällt aus|treffen der ag|leitungstreffen/iu', $t['t'] ) ) {
 			continue;
@@ -351,9 +370,9 @@ function vielbunt_kalender_next( $words, $now = null ) {
 }
 
 function vielbunt_kalender_label( $t ) {
-	$label = wp_date( 'D, j. F', $t['s'] );
-	if ( wp_date( 'Y', $t['s'] ) !== wp_date( 'Y' ) && $t['s'] > time() + 90 * DAY_IN_SECONDS ) {
-		$label .= wp_date( ' Y', $t['s'] );
+	$label = wp_date( 'D, j. F', $t['s'], vielbunt_kalender_tz() );
+	if ( wp_date( 'Y', $t['s'], vielbunt_kalender_tz() ) !== wp_date( 'Y', null, vielbunt_kalender_tz() ) && $t['s'] > time() + 90 * DAY_IN_SECONDS ) {
+		$label .= wp_date( ' Y', $t['s'], vielbunt_kalender_tz() );
 	}
-	return $t['d'] ? $label : $label . ', ' . wp_date( 'G:i', $t['s'] ) . ' Uhr';
+	return $t['d'] ? $label : $label . ', ' . wp_date( 'G:i', $t['s'], vielbunt_kalender_tz() ) . ' Uhr';
 }
