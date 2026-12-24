@@ -24,6 +24,7 @@ require_once get_stylesheet_directory() . '/inc/categorize.php';
 require_once get_stylesheet_directory() . '/inc/thumbnails.php';
 require_once get_stylesheet_directory() . '/inc/perf.php';
 require_once get_stylesheet_directory() . '/inc/embeds.php';
+require_once get_stylesheet_directory() . '/inc/topic-events.php';
 
 /* Suchmaschinen: Archive raus aus Index und Sitemap, siehe inc/seo.php */
 vbarchive_setup( 'vielbunt' );

@@ -123,6 +123,15 @@ passend zu unseren Sharepic-Vorlagen).
 Der News-Feed unten zeigt das Gegenteil: alle Beiträge ohne führendes
 Datum, neuste zuerst.
 
+## Termine zu einem Thema auf einer Seite
+
+Der Block „vielbunt: Termine zu einem Thema" zeigt auf einer normalen Seite
+nur die kommenden Termine, die dazu passen. Rechts im Editor Kategorie und
+Wörter im Titel einstellen, bei der Tanzseite z. B. „vielbunt sport*aktuell"
+und „tanz, salsa, bachata, discofox, queerer ball". Danach ist nichts mehr zu
+pflegen: Neue Beiträge mit Datum am Anfang vom Titel tauchen von selbst auf und
+verschwinden nach dem letzten Tag. Code: `inc/topic-events.php`.
+
 ## Was man im Editor ändern kann
 
 Wir haben die wichtigsten Inhalte direkt im Site-Editor bearbeitbar

@@ -255,6 +255,50 @@
 		edit: quicklinksEdit, save: function () { return null; }
 	} );
 
+	/* Termine zu einem Thema (inc/topic-events.php). Hier sind normale
+	   Block-Attribute richtig, die Einstellung gehört zur jeweiligen Seite. */
+	function topicEdit( props ) {
+		var a    = props.attributes;
+		var cats = coreData.useEntityRecords( 'taxonomy', 'category', { per_page: 100, orderby: 'name', order: 'asc', _fields: 'id,name' } ).records || [];
+		var options = [ { label: __( 'Alle Kategorien', 'vielbunt' ), value: '0' } ].concat(
+			cats.map( function ( c ) { return { label: c.name.replace( /&amp;/g, '&' ), value: String( c.id ) }; } )
+		);
+		function text( key, label, help, placeholder ) {
+			return el( TextControl, {
+				label: label, help: help, placeholder: placeholder, value: a[ key ] || '',
+				onChange: function ( v ) { var n = {}; n[ key ] = v; props.setAttributes( n ); }
+			} );
+		}
+		return el( 'div', blockEditor.useBlockProps(),
+			el( InspectorControls, {},
+				el( PanelBody, { title: __( 'Welche Termine?', 'vielbunt' ), initialOpen: true },
+					el( components.SelectControl, {
+						label: __( 'Kategorie', 'vielbunt' ), value: String( a.category || 0 ), options: options,
+						onChange: function ( v ) { props.setAttributes( { category: parseInt( v, 10 ) || 0 } ); }
+					} ),
+					text( 'words', __( 'Wörter im Titel', 'vielbunt' ), __( 'Mit Komma trennen. Es reicht, wenn eins davon vorkommt.', 'vielbunt' ), 'tanz, salsa' )
+				),
+				el( PanelBody, { title: __( 'Texte', 'vielbunt' ), initialOpen: false },
+					text( 'button', __( 'Beschriftung am Termin', 'vielbunt' ), '', 'Alle Infos' ),
+					text( 'empty', __( 'Text, wenn nichts ansteht', 'vielbunt' ), '', 'Gerade steht kein Termin fest.' )
+				)
+			),
+			el( components.Disabled, {}, el( ssr, { block: 'vielbunt/topic-events', attributes: a } ) )
+		);
+	}
+	blocks.registerBlockType( 'vielbunt/topic-events', {
+		apiVersion: 3,
+		title:       __( 'vielbunt: Termine zu einem Thema', 'vielbunt' ),
+		description: __( 'Zeigt automatisch kommende Termine, die zur Seite passen. Vergangene verschwinden von selbst.', 'vielbunt' ),
+		category: 'widgets', icon: 'calendar',
+		supports: { html: false },
+		attributes: {
+			words: { type: 'string', default: '' }, category: { type: 'number', default: 0 }, limit: { type: 'number', default: 6 },
+			button: { type: 'string', default: '' }, empty: { type: 'string', default: '' }
+		},
+		edit: topicEdit, save: function () { return null; }
+	} );
+
 	function registerPlain( name, title, icon, attrs ) {
 		blocks.registerBlockType( name, {
 			apiVersion: 3, title: title, category: 'widgets', icon: icon,

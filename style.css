@@ -173,6 +173,21 @@ Text Domain: vielbunt
 /* absolut positioniert damit das img die Karten-Höhe nicht auseinandertreibt */
 .vb-card--img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .vb-empty { color: #8b6a76; font-weight: 500; }
+/* Block "Termine zu einem Thema": Zeilen mit kleinem Sharepic */
+.vb-topic { list-style: none; margin: 16px 0 32px !important; padding: 0; border-top: 1px solid #e6e6e9; }
+.vb-topic__item { position: relative; display: flex; gap: 18px; align-items: center; margin: 0; padding: 16px 0; border-bottom: 1px solid #e6e6e9; }
+.vb-topic__img { flex: 0 0 104px; aspect-ratio: 819 / 1024; overflow: hidden; }
+.vb-topic__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vb-topic__body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.vb-topic__date { font-weight: 700; font-size: 0.9rem; color: var(--wp--preset--color--pink); }
+.vb-topic__title { font-weight: 800; font-size: 1.25rem; line-height: 1.15; color: var(--wp--preset--color--ink); text-decoration: none; }
+/* die ganze Zeile ist anklickbar, es bleibt aber ein einziger Link */
+.vb-topic__title::after { content: ""; position: absolute; inset: 0; }
+.vb-topic__item:hover .vb-topic__title { text-decoration: underline; }
+.vb-topic__item:focus-within { outline: 3px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+.vb-topic__more { margin-top: 4px; padding: 8px 14px; background: var(--wp--preset--color--pink); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.vb-topic__empty { font-weight: 500; }
+
 
 /* News-Feed */
 .vb-feed__row {

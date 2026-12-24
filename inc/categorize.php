@@ -91,7 +91,7 @@ function vielbunt_cat_topic_rules() {
 		'jugend'    => 'vielbunt[- ]?jugend|vereinsjugend|jugendvorstand|jugendverband|jugendversammlung|jugend-?mitglied|young and proud|jugendkoch|spieleabend der|jugendgruppe|ag[- ]jugend|jugend on ice|jugendausflug|jugendkanu|jugend-themenabend|jugend-workshop|workshop der jugend|jugendkreativ|jugend-karaoke|jugendpicknick|jugendsommerfest|jugendveranstaltung',
 		'villaq'    => 'villa\s?q|jugendzentrum|jugendtreff|jugendarbeit|jugendangebot|jugendbildung|honorarkr|handlungsfeld schule|kinder- und jugendarbeit|jugendführung',
 		'politik'   => '\bdemo\b|demonstration|kundgebung|mahnwache|mahnmal|gedenk|stolperstein|§ ?175|rosa winkel|\bwählt\b|\bwahl(en|check|prüf\w*|kampf)?\b|bundestagswahl|landtagswahl|kommunalwahl|europawahl|partei|landtag|bundestag|kommunalpolitik|idahobit|stellungnahme|offener brief|petition|selbstbestimmungsgesetz|gesetz|polit|\bforderung|menschenrecht|queerfeindlich|homophob|transfeindlich|gegen rechts|\bafd\b|nazi|solidarität mit|verfolgt|gewalt gegen',
-		'sport'     => 'sport\*|lauftreff|radtour|volleyball|badminton|tanzen|tanzkurs|yoga|bouldern|schwimm|salsa|wanderung|laufen\b',
+		'sport'     => 'sport\*|lauftreff|radtour|volleyball|badminton|tanzen|tanzkurs|discofox|bachata|yoga|bouldern|schwimm|salsa|wanderung|laufen\b',
 		'lauftreff' => 'lauftreff',
 		'ausfluege' => 'besuch des csd|ausflug|wanderreise|wanderung|radtour|exkursion|mit vielbunt (zum|zur|nach|in)|gemeinsam (zum|nach)',
 		'aidsgala'  => 'aids-?gala',

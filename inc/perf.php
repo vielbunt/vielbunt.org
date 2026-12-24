@@ -236,7 +236,7 @@ function vbperf_listing_page_ids() {
 		'intval',
 		$wpdb->get_col(
 			"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish'
-			 AND ( post_content LIKE '%<!-- wp:latest-posts%' OR post_content LIKE '%<!-- wp:query %' OR post_content LIKE '%<!-- wp:query -->%' )
+			 AND ( post_content LIKE '%<!-- wp:latest-posts%' OR post_content LIKE '%<!-- wp:query %' OR post_content LIKE '%<!-- wp:query -->%' OR post_content LIKE '%<!-- wp:vielbunt/topic-events%' )
 			 LIMIT 100"
 		)
 	);
