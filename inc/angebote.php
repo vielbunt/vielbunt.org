@@ -120,14 +120,10 @@ function vielbunt_block_angebote( $attributes = array() ) {
 		$list  = $row['shown'] && '' !== $term ? vielbunt_titelsuche_url( $term ) : '';
 		$page  = trim( $item['url'] );
 		$main  = $row['posts']['next'] ? get_permalink( $row['posts']['next']['id'] ) : ( $list ? $list : $page );
-		// Sharepics (Hochformat) nie anschneiden. Steht der nächste Termin nur im Kalender,
-		// trägt das letzte Sharepic noch das alte Datum, dann nur blass als Hintergrund.
+		// Sharepics (Hochformat) nie anschneiden
 		$class = 'vb-angebote__img';
 		if ( preg_match( '/width="(\d+)" height="(\d+)"/', $img, $m ) && $m[2] > $m[1] ) {
 			$class .= ' is-sharepic';
-		}
-		if ( $row['date'] && ! $row['posts']['next'] ) {
-			$class .= ' is-old';
 		}
 		$name  = esc_html( $item['label'] );
 		if ( $main ) {
