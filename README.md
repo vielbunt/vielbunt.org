@@ -148,8 +148,8 @@ Der Block „vielbunt: Angebote" zeigt pro Angebot Name und Satz, dazu Bild,
 nächsten Termin und Link aus den Ankündigungen. Zugeordnet wird über Wörter im
 Beitragstitel („sapphic space"). Ohne Ankündigung kommt das Datum aus dem
 vielbunt Kalender, sonst steht da „Zuletzt: ...". Neues Angebot: in der
-Seitenleiste hinzufügen, eine eigene Unterseite ist nicht nötig. „Alle
-Ankündigungen" ist die Suche nur in Beitragstiteln, `/?s=Sapphic+Space&nur=titel`,
+Seitenleiste hinzufügen, eine eigene Unterseite ist nicht nötig. „Ankündigungen"
+ist die Suche nur in Beitragstiteln, `/?s=Sapphic+Space&nur=titel`,
 die Adresse geht auch im Menü. Code: `inc/angebote.php`.
 
 ## Was man im Editor ändern kann

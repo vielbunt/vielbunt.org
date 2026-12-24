@@ -195,6 +195,9 @@ Text Domain: vielbunt
 .vb-angebote__item { position: relative; display: flex; min-height: 162px; margin: 0; background: var(--wp--preset--color--cream); }
 .vb-angebote__img { flex: 0 0 130px; overflow: hidden; }
 .vb-angebote__img img { display: block; width: 130px; height: 100%; object-fit: cover; }
+.vb-angebote__img.is-sharepic { display: flex; align-items: center; }
+.vb-angebote__img.is-sharepic img { height: auto; }
+.vb-angebote__img.is-old img { opacity: 0.3; filter: grayscale(1); }
 /* ohne Bild: die fünf Balken aus dem Logo */
 .vb-angebote__img:not(:has(img)) { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
 .vb-angebote__img i { width: 13px; height: 34px; border-radius: 7px 7px 0 0; background: rgba(255, 255, 255, 0.4); }

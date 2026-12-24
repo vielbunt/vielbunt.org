@@ -120,6 +120,15 @@ function vielbunt_block_angebote( $attributes = array() ) {
 		$list  = $row['shown'] && '' !== $term ? vielbunt_titelsuche_url( $term ) : '';
 		$page  = trim( $item['url'] );
 		$main  = $row['posts']['next'] ? get_permalink( $row['posts']['next']['id'] ) : ( $list ? $list : $page );
+		// Sharepics (Hochformat) nie anschneiden. Steht der nächste Termin nur im Kalender,
+		// trägt das letzte Sharepic noch das alte Datum, dann nur blass als Hintergrund.
+		$class = 'vb-angebote__img';
+		if ( preg_match( '/width="(\d+)" height="(\d+)"/', $img, $m ) && $m[2] > $m[1] ) {
+			$class .= ' is-sharepic';
+		}
+		if ( $row['date'] && ! $row['posts']['next'] ) {
+			$class .= ' is-old';
+		}
 		$name  = esc_html( $item['label'] );
 		if ( $main ) {
 			$name = '<a href="' . esc_url( $main ) . '">' . $name . '</a>';
@@ -133,12 +142,12 @@ function vielbunt_block_angebote( $attributes = array() ) {
 		}
 		$links = '';
 		if ( $list && $list !== $main ) {
-			$links .= '<a href="' . esc_url( $list ) . '">Alle Ankündigungen<span class="screen-reader-text"> zu ' . esc_html( $item['label'] ) . '</span></a>';
+			$links .= '<a href="' . esc_url( $list ) . '">Ankündigungen<span class="screen-reader-text"> zu ' . esc_html( $item['label'] ) . '</span></a>';
 		}
 		if ( $page && $page !== $main ) {
-			$links .= '<a href="' . esc_url( $page ) . '">Mehr Infos<span class="screen-reader-text"> zu ' . esc_html( $item['label'] ) . '</span></a>';
+			$links .= '<a href="' . esc_url( $page ) . '">Infos<span class="screen-reader-text"> zu ' . esc_html( $item['label'] ) . '</span></a>';
 		}
-		$out .= '<li class="vb-angebote__item"><span class="vb-angebote__img" style="background:var(--wp--preset--color--' . esc_attr( $color ) . ')" aria-hidden="true">' . ( $img ? $img : '<i></i><i></i><i></i><i></i><i></i>' ) . '</span>'
+		$out .= '<li class="vb-angebote__item"><span class="' . $class . '" style="background:var(--wp--preset--color--' . esc_attr( $color ) . ')" aria-hidden="true">' . ( $img ? $img : '<i></i><i></i><i></i><i></i><i></i>' ) . '</span>'
 			. '<div class="vb-angebote__body">' . $when . '<h3 class="vb-angebote__name">' . $name . '</h3>'
 			. ( '' !== trim( $item['text'] ) ? '<p class="vb-angebote__text">' . esc_html( $item['text'] ) . '</p>' : '' )
 			. ( $links ? '<p class="vb-angebote__links">' . $links . '</p>' : '' )
