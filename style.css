@@ -191,6 +191,7 @@ Text Domain: vielbunt
 
 /* Block "Termine zu einem Thema": Zeilen mit kleinem Sharepic */
 .vb-angebote { list-style: none; margin: 16px 0 40px !important; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.vb-angebote__item:only-child { grid-column: 1 / -1; }
 .vb-angebote__item { position: relative; display: flex; min-height: 162px; margin: 0; background: var(--wp--preset--color--cream); }
 .vb-angebote__img { flex: 0 0 130px; overflow: hidden; }
 .vb-angebote__img img { display: block; width: 130px; height: 100%; object-fit: cover; }
