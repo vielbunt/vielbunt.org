@@ -132,6 +132,16 @@ und „tanz, salsa, bachata, discofox, queerer ball". Danach ist nichts mehr zu
 pflegen: Neue Beiträge mit Datum am Anfang vom Titel tauchen von selbst auf und
 verschwinden nach dem letzten Tag. Code: `inc/topic-events.php`.
 
+## Sportarten mit nächstem Termin
+
+Der Block „vielbunt: Sportarten" zeigt pro Sportart Symbol, Name und den
+nächsten Termin aus dem vielbunt Kalender. Zugeordnet wird über Wörter im
+Titel vom Kalendertermin („laufen*", „badminton* (fvv)"), einstellbar pro
+Sportart in der Seitenleiste. Die Termine holt `inc/kalender.php` alle drei
+Stunden vom Kalender-Worker (Repo vielbunt/kiosk, `worker/`), Serientermine
+rechnet das Theme selbst aus. Fällt ein Training aus, reicht es, den einzelnen
+Termin im Google-Kalender zu löschen oder „abgesagt" in den Titel zu schreiben.
+
 ## Was man im Editor ändern kann
 
 Wir haben die wichtigsten Inhalte direkt im Site-Editor bearbeitbar

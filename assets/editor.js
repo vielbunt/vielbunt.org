@@ -299,6 +299,45 @@
 		edit: topicEdit, save: function () { return null; }
 	} );
 
+	/* Sportarten (inc/sports.php) */
+	var SPORT_COLORS = [ [ 'pink', 'Pink' ], [ 'blue', 'Blau' ], [ 'green', 'Grün' ], [ 'purple', 'Lila' ], [ 'orange', 'Orange' ], [ 'yellow', 'Gelb' ], [ 'ink', 'Dunkelgrau' ] ];
+	function sportsEdit( props ) {
+		var items = props.attributes.items || [];
+		function save( list ) { props.setAttributes( { items: list } ); }
+		function patch( i, p ) { save( items.map( function ( it, n ) { return n === i ? Object.assign( {}, it, p ) : it; } ) ); }
+		var rows = items.map( function ( it, i ) {
+			return el( PanelBody, { key: i, title: it.label || __( 'Neue Sportart', 'vielbunt' ), initialOpen: false },
+				el( TextControl, { label: __( 'Name', 'vielbunt' ), value: it.label || '', onChange: function ( v ) { patch( i, { label: v } ); } } ),
+				el( TextControl, { label: __( 'Link', 'vielbunt' ), value: it.url || '', onChange: function ( v ) { patch( i, { url: v } ); } } ),
+				el( TextControl, { label: __( 'Wörter im Kalendertermin', 'vielbunt' ), help: __( 'Mit Komma trennen. Leer = der Name.', 'vielbunt' ), value: it.words || '', onChange: function ( v ) { patch( i, { words: v } ); } } ),
+				el( components.SelectControl, { label: __( 'Farbe', 'vielbunt' ), value: it.color || 'pink', options: SPORT_COLORS.map( function ( c ) { return { value: c[ 0 ], label: c[ 1 ] }; } ), onChange: function ( v ) { patch( i, { color: v } ); } } ),
+				imagePicker( it.imgId, it.imgUrl,
+					function ( m ) { patch( i, { imgId: m.id, imgUrl: m.url } ); },
+					function () { patch( i, { imgId: 0, imgUrl: '' } ); },
+					__( 'Symbol wählen (weiß, quadratisch)', 'vielbunt' ) ),
+				el( Button, { variant: 'link', isDestructive: true, style: { marginTop: 12 }, onClick: function () { save( items.filter( function ( x, n ) { return n !== i; } ) ); } }, __( 'Sportart entfernen', 'vielbunt' ) )
+			);
+		} );
+		return el( 'div', blockEditor.useBlockProps(),
+			el( InspectorControls, {}, rows,
+				el( PanelBody, { title: __( 'Allgemein', 'vielbunt' ), initialOpen: true },
+					el( TextControl, { label: __( 'Text ohne Termin', 'vielbunt' ), placeholder: 'Termine nach Absprache', value: props.attributes.empty || '', onChange: function ( v ) { props.setAttributes( { empty: v } ); } } ),
+					el( Button, { variant: 'secondary', onClick: function () { save( items.concat( [ { label: '', url: '', words: '', color: 'pink', imgId: 0, imgUrl: '' } ] ) ); } }, __( 'Sportart hinzufügen', 'vielbunt' ) )
+				)
+			),
+			items.length ? el( components.Disabled, {}, el( ssr, { block: 'vielbunt/sports', attributes: props.attributes, httpMethod: 'POST' } ) ) : el( 'p', {}, __( 'Rechts in der Seitenleiste Sportarten hinzufügen.', 'vielbunt' ) )
+		);
+	}
+	blocks.registerBlockType( 'vielbunt/sports', {
+		apiVersion: 3,
+		title:       __( 'vielbunt: Sportarten', 'vielbunt' ),
+		description: __( 'Kacheln mit Symbol und nächstem Termin aus dem vielbunt Kalender.', 'vielbunt' ),
+		category: 'widgets', icon: 'universal-access-alt',
+		supports: { html: false },
+		attributes: { items: { type: 'array', default: [] }, empty: { type: 'string', default: '' } },
+		edit: sportsEdit, save: function () { return null; }
+	} );
+
 	function registerPlain( name, title, icon, attrs ) {
 		blocks.registerBlockType( name, {
 			apiVersion: 3, title: title, category: 'widgets', icon: icon,

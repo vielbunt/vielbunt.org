@@ -173,6 +173,22 @@ Text Domain: vielbunt
 /* absolut positioniert damit das img die Karten-Höhe nicht auseinandertreibt */
 .vb-card--img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .vb-empty { color: #8b6a76; font-weight: 500; }
+/* Block "Sportarten": gleich große Symbole, Name und nächster Termin */
+.vb-sports { list-style: none; margin: 16px 0 32px !important; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.vb-sports__item { position: relative; display: flex; align-items: stretch; min-height: 76px; margin: 0; background: var(--wp--preset--color--cream); }
+.vb-sports__icon { flex: 0 0 76px; display: flex; align-items: center; justify-content: center; }
+.vb-sports__icon img { display: block; width: 56px; height: 56px; object-fit: contain; }
+.vb-sports__body { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 10px 14px; }
+.vb-sports__name { font-weight: 800; font-size: 1.1rem; line-height: 1.15; }
+.vb-sports__name a { color: var(--wp--preset--color--ink); text-decoration: none; }
+/* die ganze Kachel ist anklickbar, es bleibt ein einziger Link */
+.vb-sports__name a::after { content: ""; position: absolute; inset: 0; }
+.vb-sports__item:hover .vb-sports__name a { text-decoration: underline; }
+.vb-sports__item:focus-within { outline: 3px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+.vb-sports__date { font-weight: 700; font-size: 0.9rem; line-height: 1.3; color: var(--wp--preset--color--pink); }
+.vb-sports__none { font-size: 0.9rem; line-height: 1.3; }
+@media (max-width: 600px) { .vb-sports { grid-template-columns: 1fr; gap: 8px; } }
+
 /* Block "Termine zu einem Thema": Zeilen mit kleinem Sharepic */
 .vb-topic { list-style: none; margin: 16px 0 32px !important; padding: 0; border-top: 1px solid #e6e6e9; }
 .vb-topic__item { position: relative; display: flex; gap: 18px; align-items: center; margin: 0; padding: 16px 0; border-bottom: 1px solid #e6e6e9; }
